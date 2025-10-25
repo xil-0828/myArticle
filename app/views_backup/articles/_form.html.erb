@@ -1,0 +1,32 @@
+<%= form_with(model: article, html: { class: "vstack gap-3 col-md-8" }) do |f| %>
+  <% if article.errors.any? %>
+    <div class="alert alert-danger">
+      <h2 class="h5 mb-2">
+        <%= article.errors.count %>件のエラーにより<%= Article.model_name.human %>は
+        保存できませんでした
+      </h2>
+      <ul class="mb-0">
+        <% article.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :title, class: "form-label" %>
+    <%= f.text_field :title, class: "form-control" %>
+  </div>
+
+  <div>
+    <%= f.label :body, class: "form-label" %>
+    <%= f.text_area :body, rows: 6, class: "form-control" %>
+  </div>
+
+  <div>
+    <%= f.label :summary, class: "form-label" %>
+    <%= f.text_area :summary, rows: 6, class: "form-control" %>
+  </div>
+
+  <%= f.submit class: "btn btn-success" %>
+<% end %>
